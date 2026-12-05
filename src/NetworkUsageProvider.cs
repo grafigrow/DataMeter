@@ -258,7 +258,7 @@ namespace DataMeter
                     {
                         RawAppUsage row = new RawAppUsage();
                         row.AttributionId = HashAttributionId(u.AttributionId);
-                        row.AttributionName = string.IsNullOrEmpty(u.AttributionName) ? (string.IsNullOrEmpty(u.AttributionId) ? "Unknown App" : u.AttributionId) : u.AttributionName;
+                        row.AttributionName = FriendlyAppName(u.AttributionName, u.AttributionId);
                         row.BytesSent = (long)Math.Min(u.BytesSent, (ulong)long.MaxValue);
                         row.BytesReceived = (long)Math.Min(u.BytesReceived, (ulong)long.MaxValue);
                         rows.Add(row);
@@ -299,6 +299,36 @@ namespace DataMeter
             {
                 isPolling = false;
             }
+        }
+
+        private static string FriendlyAppName(string rawName, string rawId)
+        {
+            string s = !string.IsNullOrEmpty(rawName) ? rawName.Trim() : (!string.IsNullOrEmpty(rawId) ? rawId.Trim() : "");
+            if (string.IsNullOrEmpty(s)) return "System / Unattributed";
+
+            int slash = s.LastIndexOfAny(new[] { '\\', '/' });
+            if (slash >= 0 && slash + 1 < s.Length)
+            {
+                s = s.Substring(slash + 1);
+            }
+            if (s.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) && s.Length > 4)
+            {
+                s = s.Substring(0, s.Length - 4);
+            }
+            int us = s.LastIndexOf('_');
+            if (us > 0 && s.Length - us == 14)
+            {
+                s = s.Substring(0, us);
+            }
+
+            if (string.Equals(s, "msedge", StringComparison.OrdinalIgnoreCase)) return "Microsoft Edge";
+            if (string.Equals(s, "svchost", StringComparison.OrdinalIgnoreCase)) return "Windows Services";
+            if (string.Equals(s, "System", StringComparison.OrdinalIgnoreCase)) return "Windows System";
+            if (s.Length > 0 && char.IsLower(s[0]))
+            {
+                s = char.ToUpperInvariant(s[0]) + s.Substring(1);
+            }
+            return s;
         }
 
         private static uint HashAttributionId(string id)
