@@ -1,0 +1,23 @@
+# Build artifacts
+dist/
+build/
+*.exe
+*.zip
+*.msix
+*.pdb
+*.tmp
+*.bak
+
+# Visual Studio / IDE
+.vs/
+bin/
+obj/
+*.user
+*.suo
+__pycache__/
+
+# User runtime data
+settings.json
+history.json
+currentday.json
+current_day.json
