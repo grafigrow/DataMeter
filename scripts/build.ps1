@@ -43,14 +43,24 @@ if (-not $ForceFallback) {
     if (-not (Test-Path $RuntimeWinRt)) {
         $RuntimeWinRt = Join-Path $env:WINDIR "Microsoft.NET\Framework\v4.0.30319\System.Runtime.WindowsRuntime.dll"
     }
+    $RuntimeFacade = Join-Path $env:WINDIR "Microsoft.NET\Framework64\v4.0.30319\System.Runtime.dll"
+    if (-not (Test-Path $RuntimeFacade)) {
+        $RuntimeFacade = Join-Path $env:WINDIR "Microsoft.NET\Framework\v4.0.30319\System.Runtime.dll"
+    }
+    $RuntimeInteropWinRt = Join-Path $env:WINDIR "Microsoft.NET\Framework64\v4.0.30319\System.Runtime.InteropServices.WindowsRuntime.dll"
+    if (-not (Test-Path $RuntimeInteropWinRt)) {
+        $RuntimeInteropWinRt = Join-Path $env:WINDIR "Microsoft.NET\Framework\v4.0.30319\System.Runtime.InteropServices.WindowsRuntime.dll"
+    }
 
-    if ($UnionWinmd -and $UniversalContract -and $FoundationContract -and (Test-Path $RuntimeWinRt)) {
+    if ($UnionWinmd -and $UniversalContract -and $FoundationContract -and (Test-Path $RuntimeWinRt) -and (Test-Path $RuntimeFacade) -and (Test-Path $RuntimeInteropWinRt)) {
         $WinRtAvailable = $true
         $WinRtRefs = @(
             "/r:$($UnionWinmd.FullName)",
             "/r:$($UniversalContract.FullName)",
             "/r:$($FoundationContract.FullName)",
-            "/r:$RuntimeWinRt"
+            "/r:$RuntimeWinRt",
+            "/r:$RuntimeFacade",
+            "/r:$RuntimeInteropWinRt"
         )
         Write-Host "    WinRT: Windows 10 SDK found ($($UnionWinmd.FullName))" -ForegroundColor Green
         Write-Host "    WinRT: building the FULL per-app variant (WINRT_PROVIDER)." -ForegroundColor Green

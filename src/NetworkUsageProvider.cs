@@ -5,7 +5,7 @@ using System.Windows.Forms;
 
 #if WINRT_PROVIDER
 using System.Threading.Tasks;
-using System.Runtime.WindowsRuntime;
+using System.Runtime.InteropServices.WindowsRuntime;
 using Windows.Networking.Connectivity;
 #endif
 
@@ -257,8 +257,8 @@ namespace DataMeter
                     foreach (AttributedNetworkUsage u in usages)
                     {
                         RawAppUsage row = new RawAppUsage();
-                        row.AttributionId = u.AttributionId;
-                        row.AttributionName = string.IsNullOrEmpty(u.AttributionName) ? ("App " + u.AttributionId) : u.AttributionName;
+                        row.AttributionId = HashAttributionId(u.AttributionId);
+                        row.AttributionName = string.IsNullOrEmpty(u.AttributionName) ? (string.IsNullOrEmpty(u.AttributionId) ? "Unknown App" : u.AttributionId) : u.AttributionName;
                         row.BytesSent = (long)Math.Min(u.BytesSent, (ulong)long.MaxValue);
                         row.BytesReceived = (long)Math.Min(u.BytesReceived, (ulong)long.MaxValue);
                         rows.Add(row);
@@ -298,6 +298,23 @@ namespace DataMeter
             finally
             {
                 isPolling = false;
+            }
+        }
+
+        private static uint HashAttributionId(string id)
+        {
+            if (string.IsNullOrEmpty(id)) return 0;
+            uint numeric;
+            if (uint.TryParse(id, out numeric)) return numeric;
+            unchecked
+            {
+                uint hash = 2166136261u;
+                for (int i = 0; i < id.Length; i++)
+                {
+                    hash ^= id[i];
+                    hash *= 16777619u;
+                }
+                return hash;
             }
         }
 
