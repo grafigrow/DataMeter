@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- AppxManifest.xml — DataMeter by GrafiGrow -->
-<!-- PLACEHOLDER: Identity Name below is NOT yet reserved. Before packing, reserve -->
-<!-- "DataMeter by GrafiGrow" in Partner Center and replace the Name with the -->
-<!-- exact Package/Identity/Name Partner Center gives you (expected form: -->
-<!-- "Grafigrow.DataMeterbyGrafiGrow"). Do NOT upload with this placeholder. -->
-<!-- Publisher below is the real GrafiGrow publisher ID, same as NetSpeedMeter, -->
-<!-- SysMeter and BatteryMeter. Version must end in .0. -->
+<!-- VERIFIED against Partner Center reservation (2026-12-05): -->
+<!--   Store ID: 9N15ZP2ND92B -->
+<!--   Package/Identity/Name: Grafigrow.DataMeterbyGrafiGrow -->
+<!--   Package/Identity/Publisher: CN=E50B39C4-8452-4092-B79E-38E3241AF382 -->
+<!--   PFN: Grafigrow.DataMeterbyGrafiGrow_qcnjprgy2nz20 -->
 <!-- Place at the root of the staging folder next to DataMeter.exe and the Assets\ folder, -->
 <!-- then pack with: makeappx pack /d <staging> /p DataMeterByGrafiGrow.msix -->
 <Package
